@@ -1,8 +1,14 @@
 'use server';
 
+import { chat } from '@/ai/flows/chat';
 import { categorizeActivity } from '@/ai/flows/categorize-digital-activities';
 import { generatePersonalizedInsights } from '@/ai/flows/generate-personalized-insights';
 import type { LoggedActivity } from '@/lib/types';
+
+export async function getChatbotResponse(message: string): Promise<string> {
+  const result = await chat({ message });
+  return result.response;
+}
 
 export async function categorizeNewActivity(activity: {
   name: string;
