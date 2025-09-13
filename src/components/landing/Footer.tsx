@@ -15,7 +15,7 @@ export function Footer() {
         <div className="grid gap-2">
           <h3 className="font-semibold">Product</h3>
           <Link href="/#solution" className="text-sm text-muted-foreground hover:text-foreground">Features</Link>
-          <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-foreground">Dashboard</Link>
+          <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground">Dashboard</Link>
         </div>
         <div className="grid gap-2">
           <h3 className="font-semibold">Company</h3>

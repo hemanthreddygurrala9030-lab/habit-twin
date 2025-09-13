@@ -31,7 +31,7 @@ export function Hero() {
           </div>
           <div className="space-x-4">
             <Button asChild size="lg">
-              <Link href="/dashboard">Get Started for Free</Link>
+              <Link href="/login">Get Started for Free</Link>
             </Button>
           </div>
         </div>

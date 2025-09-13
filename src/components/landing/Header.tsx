@@ -20,7 +20,7 @@ export function Header() {
           </div>
           <nav className="flex items-center">
             <Button asChild>
-              <Link href="/dashboard">Get Started</Link>
+              <Link href="/login">Get Started</Link>
             </Button>
           </nav>
         </div>
