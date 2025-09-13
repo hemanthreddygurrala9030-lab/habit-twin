@@ -41,7 +41,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-secondary p-4">
+    <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-primary via-accent to-secondary p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
             <Link href="/" className="flex items-center justify-center gap-2 font-semibold mb-4">
