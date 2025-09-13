@@ -46,7 +46,7 @@ export default function LoginPage() {
         <CardHeader className="text-center">
             <Link href="/" className="flex items-center justify-center gap-2 font-semibold mb-4">
                 <BarChart3 className="h-8 w-8 text-primary" />
-                <span className="font-headline text-2xl">Digital Balance</span>
+                <span className="font-headline text-2xl">Digital Twin</span>
             </Link>
           <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription>Enter your credentials to access your dashboard. (Use demo@example.com and "password")</CardDescription>

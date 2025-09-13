@@ -7,7 +7,7 @@ const testimonials = [
     id: 'testimonial1',
     name: "Alex Johnson",
     role: "Student",
-    quote: "Digital Balance helped me focus on my studies by showing me exactly how much time I was wasting. The goal-setting feature is a game-changer for my productivity.",
+    quote: "Digital Twin helped me focus on my studies by showing me exactly how much time I was wasting. The goal-setting feature is a game-changer for my productivity.",
   },
   {
     id: 'testimonial2',
@@ -19,7 +19,7 @@ const testimonials = [
     id: 'testimonial3',
     name: "Sam Chen",
     role: "Creative Professional",
-    quote: "My creativity requires deep focus. Digital Balance helped me carve out distraction-free time. The personalized insights are surprisingly accurate and helpful.",
+    quote: "My creativity requires deep focus. Digital Twin helped me carve out distraction-free time. The personalized insights are surprisingly accurate and helpful.",
   },
 ];
 

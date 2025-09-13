@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col gap-2">
            <Link href="/" className="mb-2 flex items-center space-x-2">
             <BarChart3 className="h-6 w-6 text-primary" />
-            <span className="font-bold sm:inline-block font-headline">Digital Balance</span>
+            <span className="font-bold sm:inline-block font-headline">Digital Twin</span>
           </Link>
           <p className='text-sm text-muted-foreground'>Master Your Digital World.</p>
         </div>
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t py-6">
-        <p className="text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Digital Balance. All rights reserved.</p>
+        <p className="text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Digital Twin. All rights reserved.</p>
       </div>
     </footer>
   );

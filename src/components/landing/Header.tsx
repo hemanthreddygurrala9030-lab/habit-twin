@@ -10,7 +10,7 @@ export function Header() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <BarChart3 className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">Digital Balance</span>
+            <span className="hidden font-bold sm:inline-block font-headline">Digital Twin</span>
           </Link>
         </div>
 

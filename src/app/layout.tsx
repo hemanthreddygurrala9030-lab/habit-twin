@@ -3,7 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Digital Balance',
+  title: 'Digital Twin',
   description: 'Master Your Digital World. Achieve digital well-being.',
 };
 

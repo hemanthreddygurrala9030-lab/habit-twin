@@ -26,7 +26,7 @@ export default function Home() {
               Ready to take control of your digital life?
             </h2>
             <p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">
-              Join thousands of users who are building healthier digital habits with Digital Habit Twin.
+              Join thousands of users who are building healthier digital habits with Digital Twin.
             </p>
             <div className="mt-6">
               <Button asChild size="lg">

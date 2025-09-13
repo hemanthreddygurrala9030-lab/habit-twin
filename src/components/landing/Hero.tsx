@@ -22,10 +22,10 @@ export function Hero() {
         <div className="flex flex-col items-center space-y-4 text-center">
           <div className="space-y-2">
             <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-              Your Digital Twin. Your Digital Balance.
+              Your Digital Twin.
             </h1>
             <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-              Digital Balance models your personal behaviors through digital simulations to help you improve awareness and
+              Digital Twin models your personal behaviors through digital simulations to help you improve awareness and
               achieve digital well-being.
             </p>
           </div>

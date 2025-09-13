@@ -28,7 +28,7 @@ const chatPrompt = ai.definePrompt({
   name: 'chatPrompt',
   input: {schema: ChatInputSchema},
   output: {schema: ChatOutputSchema},
-  prompt: `You are a helpful AI assistant for the Digital Balance app. Your goal is to help users with their digital well-being.
+  prompt: `You are a helpful AI assistant for the Digital Twin app. Your goal is to help users with their digital well-being.
 
 User message: {{{message}}}
 
