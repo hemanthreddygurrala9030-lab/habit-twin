@@ -1,5 +1,6 @@
 import ChatbotClient from './client';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { FloatingChatButton } from '@/components/dashboard/FloatingChatButton';
 
 export default function ChatbotPage() {
   return (
@@ -8,6 +9,7 @@ export default function ChatbotPage() {
       <main className="flex flex-1 flex-col overflow-hidden">
         <ChatbotClient />
       </main>
+      <FloatingChatButton />
     </div>
   );
 }

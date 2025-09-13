@@ -1,5 +1,6 @@
 import DashboardClient from "./client";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { FloatingChatButton } from "@/components/dashboard/FloatingChatButton";
 
 export default function DashboardPage() {
   return (
@@ -8,6 +9,7 @@ export default function DashboardPage() {
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <DashboardClient />
       </main>
+      <FloatingChatButton />
     </div>
   );
 }

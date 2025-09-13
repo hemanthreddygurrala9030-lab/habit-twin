@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BarChart3, Bot } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function DashboardHeader() {
@@ -12,12 +12,6 @@ export function DashboardHeader() {
       <nav className="ml-auto flex items-center gap-4">
         <Button asChild variant="ghost" size="sm">
           <Link href="/dashboard">Dashboard</Link>
-        </Button>
-        <Button asChild variant="ghost" size="sm">
-          <Link href="/chatbot">
-            <Bot className="mr-2 h-4 w-4" />
-            Chatbot
-          </Link>
         </Button>
       </nav>
     </header>
