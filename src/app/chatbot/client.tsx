@@ -74,7 +74,7 @@ export default function ChatbotClient() {
               <ChatMessage
                 message={{
                   id: 'initial',
-                  text: 'Hello! How can I help you improve your digital balance today?',
+                  text: 'Hello! How can I help you with your Digital Twin today?',
                   isUser: false,
                 }}
               />
