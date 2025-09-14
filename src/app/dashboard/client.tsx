@@ -53,7 +53,7 @@ export default function DashboardClient() {
       </TabsContent>
       <TabsContent value="insights" className="mt-4">
         <div className="grid gap-4 md:gap-8">
-            <GoalTracker activities={activities} goals={goals} />
+            <GoalTracker activities={activities} goals={goals} onGoalsChange={setGoals} />
             <InsightsPanel activities={activities} goals={goals} />
         </div>
       </TabsContent>

@@ -101,10 +101,15 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
   }, [isActive, timeLeft, sessionType, focusDuration, breakDuration, onActivityAdded, toast, resetTimer]);
 
   useEffect(() => {
-    if (!isActive) {
-      resetTimer(true);
+    // Reset timer only if it's not active and we are in a focus session
+    if (!isActive && sessionType === 'focus') {
+      setTimeLeft(focusDuration * 60);
     }
-  }, [focusDuration]);
+     // Reset break timer
+    if (!isActive && sessionType === 'break') {
+      setTimeLeft(breakDuration * 60);
+    }
+  }, [focusDuration, breakDuration, isActive, sessionType]);
 
   const handleStartPause = () => {
     if (timeLeft === 0 && sessionType === 'break') {
@@ -170,13 +175,13 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
             <DialogHeader>
               <DialogTitle>Focus Session Settings</DialogTitle>
               <DialogDescription>
-                Set the duration for your focus sessions.
+                Set the duration for your focus and break sessions.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="duration" className="text-right">
-                  Duration (min)
+                  Focus (min)
                 </Label>
                 <Input
                   id="duration"
