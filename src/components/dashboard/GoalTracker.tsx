@@ -16,7 +16,13 @@ export function GoalTracker({ activities, goals }: GoalTrackerProps) {
   const dailyTotals = useMemo(() => {
     return activities.reduce(
       (acc, activity) => {
-        if (new Date(activity.timestamp).toDateString() === new Date().toDateString()) {
+        const activityDate = new Date(activity.timestamp);
+        const today = new Date();
+        if (
+          activityDate.getFullYear() === today.getFullYear() &&
+          activityDate.getMonth() === today.getMonth() &&
+          activityDate.getDate() === today.getDate()
+        ) {
           if (activity.category === 'productive') {
             acc.productive += activity.duration;
           } else if (activity.category === 'distracting') {
@@ -30,8 +36,8 @@ export function GoalTracker({ activities, goals }: GoalTrackerProps) {
   }, [activities]);
 
 
-  const productiveProgress = Math.min((dailyTotals.productive / goals.productive) * 100, 100);
-  const distractingProgress = Math.min((dailyTotals.distracting / goals.distracting) * 100, 100);
+  const productiveProgress = goals.productive > 0 ? Math.min((dailyTotals.productive / goals.productive) * 100, 100) : 0;
+  const distractingProgress = goals.distracting > 0 ? Math.min((dailyTotals.distracting / goals.distracting) * 100, 100) : 0;
   
   const distractingTimeExceeded = dailyTotals.distracting > goals.distracting;
 

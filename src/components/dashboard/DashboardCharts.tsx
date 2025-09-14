@@ -53,7 +53,7 @@ export function DashboardCharts({ activities }: { activities: LoggedActivity[] }
 
   return (
     <>
-      <Card className="sm:col-span-2">
+      <Card>
         <CardHeader>
           <CardTitle>Today's Time Allocation</CardTitle>
           <CardDescription>A breakdown of your logged activities for today.</CardDescription>
@@ -72,7 +72,6 @@ export function DashboardCharts({ activities }: { activities: LoggedActivity[] }
                     labelLine={false}
                     label={({
                         payload,
-                        cornerRadius,
                         ...props
                       }) => {
                         const { category, time } = payload;
@@ -96,7 +95,7 @@ export function DashboardCharts({ activities }: { activities: LoggedActivity[] }
           </ChartContainer>
         </CardContent>
       </Card>
-      <Card className="sm:col-span-2">
+      <Card>
       <CardHeader>
         <CardTitle>Weekly Trends</CardTitle>
         <CardDescription>Productive vs. distracting hours (sample data).</CardDescription>
