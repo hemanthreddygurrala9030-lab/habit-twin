@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
-import { Play, Pause, RotateCw, Settings } from 'lucide-react';
+import { Play, Pause, RotateCw, Settings, Coffee } from 'lucide-react';
 import type { LoggedActivity } from '@/lib/types';
 import {
   Dialog,
@@ -24,12 +24,15 @@ interface FocusSessionProps {
   onActivityAdded: (activity: LoggedActivity) => void;
 }
 
+type SessionType = 'focus' | 'break';
+
 export function FocusSession({ onActivityAdded }: FocusSessionProps) {
   const { toast } = useToast();
-  const [duration, setDuration] = useState(25); // in minutes
-  const [timeLeft, setTimeLeft] = useState(duration * 60);
+  const [focusDuration, setFocusDuration] = useState(25); // in minutes
+  const [breakDuration] = useState(5); // in minutes
+  const [sessionType, setSessionType] = useState<SessionType>('focus');
+  const [timeLeft, setTimeLeft] = useState(focusDuration * 60);
   const [isActive, setIsActive] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const formatTime = (seconds: number) => {
@@ -40,36 +43,47 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
   
   const resetTimer = useCallback(() => {
     setIsActive(false);
-    setIsPaused(false);
-    setTimeLeft(duration * 60);
-  }, [duration]);
+    setSessionType('focus');
+    setTimeLeft(focusDuration * 60);
+  }, [focusDuration]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
-    if (isActive && !isPaused) {
+    if (isActive) {
       interval = setInterval(() => {
         setTimeLeft(prevTime => {
           if (prevTime <= 1) {
             clearInterval(interval!);
             setIsActive(false);
-            
-            const newActivity: LoggedActivity = {
-                id: crypto.randomUUID(),
-                name: 'Focus Session',
-                platform: 'Digital Twin App',
-                duration: duration,
-                category: 'productive',
-                timestamp: new Date(),
-              };
-            onActivityAdded(newActivity);
-            
-            toast({
-              title: 'Focus Session Complete!',
-              description: `Great job! ${duration} minutes of productive work logged.`,
-            });
-            
             audioRef.current?.play();
-            resetTimer();
+            
+            if (sessionType === 'focus') {
+                const newActivity: LoggedActivity = {
+                    id: crypto.randomUUID(),
+                    name: 'Focus Session',
+                    platform: 'Digital Twin App',
+                    duration: focusDuration,
+                    category: 'productive',
+                    timestamp: new Date(),
+                };
+                onActivityAdded(newActivity);
+                
+                toast({
+                    title: 'Focus Session Complete!',
+                    description: `Time for a ${breakDuration}-minute break.`,
+                });
+                
+                setSessionType('break');
+                setTimeLeft(breakDuration * 60);
+                setIsActive(true); // Automatically start the break
+            } else {
+                toast({
+                    title: 'Break is over!',
+                    description: 'Time to get back to work. Start a new focus session when you are ready.',
+                });
+                resetTimer();
+            }
+
             return 0;
           }
           return prevTime - 1;
@@ -79,35 +93,44 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
       clearInterval(interval!);
     }
     return () => clearInterval(interval!);
-  }, [isActive, isPaused, duration, onActivityAdded, toast, resetTimer]);
+  }, [isActive, sessionType, focusDuration, breakDuration, onActivityAdded, toast, resetTimer]);
   
   useEffect(() => {
-    resetTimer();
-  }, [duration, resetTimer]);
+    if (!isActive) {
+        setTimeLeft(focusDuration * 60);
+        setSessionType('focus');
+    }
+  }, [focusDuration, isActive]);
 
   const handleStartPause = () => {
-    if (!isActive) {
-      setIsActive(true);
-      setIsPaused(false);
-    } else {
-      setIsPaused(!isPaused);
-    }
+    if (timeLeft === 0) return;
+    setIsActive(!isActive);
   };
-
-  const progress = ((duration * 60 - timeLeft) / (duration * 60)) * 100;
+  
+  const currentDuration = sessionType === 'focus' ? focusDuration * 60 : breakDuration * 60;
+  const progress = ((currentDuration - timeLeft) / currentDuration) * 100;
+  
+  const isBreak = sessionType === 'break';
 
   return (
     <>
       <Card className="relative">
         <CardHeader>
-          <CardTitle>Focus Session</CardTitle>
-          <CardDescription>Start a timed session to concentrate on a single task.</CardDescription>
+          <CardTitle className="flex items-center gap-2">
+            {isBreak ? <Coffee /> : <Play />}
+            {isBreak ? 'Break Time' : 'Focus Session'}
+          </CardTitle>
+          <CardDescription>
+            {isBreak
+              ? `Take a short break to recharge. Your next focus session is in ${formatTime(timeLeft)}.`
+              : 'Start a timed session to concentrate on a single task.'}
+          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-8">
           <div className="relative h-48 w-48">
             <Progress
               value={progress}
-              className="absolute h-full w-full rotate-[-90deg] rounded-full [&>div]:bg-primary"
+              className={`absolute h-full w-full rotate-[-90deg] rounded-full [&>div]:${isBreak ? 'bg-blue-500' : 'bg-primary'}`}
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="font-headline text-5xl font-bold tabular-nums">
@@ -116,11 +139,11 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button size="lg" onClick={handleStartPause}>
-              {isActive && !isPaused ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
-              {isActive && !isPaused ? 'Pause' : isPaused ? 'Resume' : 'Start'}
+            <Button size="lg" onClick={handleStartPause} disabled={isBreak && isActive}>
+              {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
+              {isActive ? 'Pause' : 'Start'}
             </Button>
-            <Button size="lg" variant="outline" onClick={resetTimer} disabled={!isActive && !isPaused && timeLeft === duration*60}>
+            <Button size="lg" variant="outline" onClick={resetTimer} disabled={!isActive && timeLeft === focusDuration*60}>
               <RotateCw className="mr-2 h-5 w-5" />
               Reset
             </Button>
@@ -147,9 +170,10 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
                 <Input
                   id="duration"
                   type="number"
-                  value={duration}
-                  onChange={(e) => setDuration(Math.max(1, Number(e.target.value)))}
+                  value={focusDuration}
+                  onChange={(e) => setFocusDuration(Math.max(1, Number(e.target.value)))}
                   className="col-span-3"
+                  disabled={isActive}
                 />
               </div>
             </div>
