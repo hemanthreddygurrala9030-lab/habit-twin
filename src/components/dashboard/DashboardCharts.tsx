@@ -72,6 +72,7 @@ export function DashboardCharts({ activities }: { activities: LoggedActivity[] }
                     labelLine={false}
                     label={({
                         payload,
+                        cornerRadius,
                         ...props
                       }) => {
                         const { category, time } = payload;
