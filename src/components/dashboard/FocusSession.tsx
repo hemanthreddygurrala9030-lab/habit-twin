@@ -29,7 +29,7 @@ type SessionType = 'focus' | 'break';
 export function FocusSession({ onActivityAdded }: FocusSessionProps) {
   const { toast } = useToast();
   const [focusDuration, setFocusDuration] = useState(25); // in minutes
-  const [breakDuration] = useState(5); // in minutes
+  const [breakDuration, setBreakDuration] = useState(5); // in minutes
   const [sessionType, setSessionType] = useState<SessionType>('focus');
   const [timeLeft, setTimeLeft] = useState(focusDuration * 60);
   const [isActive, setIsActive] = useState(false);
@@ -40,73 +40,84 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
     const secs = seconds % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
-  
-  const resetTimer = useCallback(() => {
-    setIsActive(false);
-    setSessionType('focus');
-    setTimeLeft(focusDuration * 60);
-  }, [focusDuration]);
+
+  const resetTimer = useCallback(
+    (isNewSession = true) => {
+      setIsActive(false);
+      setSessionType('focus');
+      setTimeLeft(focusDuration * 60);
+      if (!isNewSession) {
+        toast({
+          title: 'Session Reset',
+          description: 'Your focus timer has been reset.',
+        });
+      }
+    },
+    [focusDuration, toast]
+  );
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
-    if (isActive) {
+    if (isActive && timeLeft > 0) {
       interval = setInterval(() => {
-        setTimeLeft(prevTime => {
-          if (prevTime <= 1) {
-            clearInterval(interval!);
-            setIsActive(false);
-            audioRef.current?.play();
-            
-            if (sessionType === 'focus') {
-                const newActivity: LoggedActivity = {
-                    id: crypto.randomUUID(),
-                    name: 'Focus Session',
-                    platform: 'Digital Twin App',
-                    duration: focusDuration,
-                    category: 'productive',
-                    timestamp: new Date(),
-                };
-                onActivityAdded(newActivity);
-                
-                toast({
-                    title: 'Focus Session Complete!',
-                    description: `Time for a ${breakDuration}-minute break.`,
-                });
-                
-                setSessionType('break');
-                setTimeLeft(breakDuration * 60);
-                setIsActive(true); // Automatically start the break
-            } else {
-                toast({
-                    title: 'Break is over!',
-                    description: 'Time to get back to work. Start a new focus session when you are ready.',
-                });
-                resetTimer();
-            }
-
-            return 0;
-          }
-          return prevTime - 1;
-        });
+        setTimeLeft(prevTime => prevTime - 1);
       }, 1000);
-    } else {
-      clearInterval(interval!);
+    } else if (isActive && timeLeft === 0) {
+      setIsActive(false);
+      audioRef.current?.play();
+
+      if (sessionType === 'focus') {
+        const newActivity: LoggedActivity = {
+          id: crypto.randomUUID(),
+          name: 'Focus Session',
+          platform: 'Digital Twin App',
+          duration: focusDuration,
+          category: 'productive',
+          timestamp: new Date(),
+        };
+        onActivityAdded(newActivity);
+
+        toast({
+          title: 'Focus Session Complete!',
+          description: `Time for a ${breakDuration}-minute break.`,
+        });
+
+        setSessionType('break');
+        setTimeLeft(breakDuration * 60);
+        setIsActive(true); // Automatically start the break
+      } else {
+        toast({
+          title: 'Break is over!',
+          description: 'Time to get back to work. Start a new focus session when you are ready.',
+        });
+        resetTimer(true);
+      }
     }
-    return () => clearInterval(interval!);
-  }, [isActive, sessionType, focusDuration, breakDuration, onActivityAdded, toast, resetTimer]);
-  
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [isActive, timeLeft, sessionType, focusDuration, breakDuration, onActivityAdded, toast, resetTimer]);
+
   useEffect(() => {
     if (!isActive) {
-        setTimeLeft(focusDuration * 60);
-        setSessionType('focus');
+      resetTimer(true);
     }
-  }, [focusDuration, isActive]);
+  }, [focusDuration]);
 
   const handleStartPause = () => {
-    if (timeLeft === 0) return;
-    setIsActive(!isActive);
+    if (timeLeft === 0 && sessionType === 'break') {
+      resetTimer(true);
+    } else {
+      setIsActive(!isActive);
+    }
   };
-  
+
+  const handleResetClick = () => {
+    resetTimer(false);
+  };
+
   const currentDuration = sessionType === 'focus' ? focusDuration * 60 : breakDuration * 60;
   const progress = ((currentDuration - timeLeft) / currentDuration) * 100;
   
@@ -139,11 +150,11 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button size="lg" onClick={handleStartPause} disabled={isBreak && isActive}>
+            <Button size="lg" onClick={handleStartPause}>
               {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
               {isActive ? 'Pause' : 'Start'}
             </Button>
-            <Button size="lg" variant="outline" onClick={resetTimer} disabled={!isActive && timeLeft === focusDuration*60}>
+            <Button size="lg" variant="outline" onClick={handleResetClick} disabled={!isActive && timeLeft === focusDuration*60}>
               <RotateCw className="mr-2 h-5 w-5" />
               Reset
             </Button>
@@ -172,6 +183,19 @@ export function FocusSession({ onActivityAdded }: FocusSessionProps) {
                   type="number"
                   value={focusDuration}
                   onChange={(e) => setFocusDuration(Math.max(1, Number(e.target.value)))}
+                  className="col-span-3"
+                  disabled={isActive}
+                />
+              </div>
+               <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="breakDuration" className="text-right">
+                  Break (min)
+                </Label>
+                <Input
+                  id="breakDuration"
+                  type="number"
+                  value={breakDuration}
+                  onChange={(e) => setBreakDuration(Math.max(1, Number(e.target.value)))}
                   className="col-span-3"
                   disabled={isActive}
                 />
